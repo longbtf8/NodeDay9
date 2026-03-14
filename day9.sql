@@ -27,6 +27,7 @@ SELECT u.id ,u.full_name,COUNT(cm.user_id) as comment_quantity  FROM users u
 JOIN comments cm ON u.id = cm.user_id
 GROUP BY u.id ,u.full_name 
 ORDER BY comment_quantity DESC
+LIMIT 5
 
 -------------------------- Bài 4 -------------------------
 SELECT p.id , p.name, p.current_price, count(cm.id) AS comment_count FROM products p
@@ -65,7 +66,7 @@ SELECT u.full_name as 'Tên khách hàng' ,
  ROUND(IFNULL(table1.total_spent/table1.total_orders,0),2 )as 'Đơn hàng trung bình (tổng tiền / số đơn)'
 FROM users u
 LEFT JOIN (
-SELECT o.user_id , count(o.user_id) as total_orders, sum(oi.quantity * oi.price_at_purchase) as total_spent FROM orders o 
+SELECT o.user_id , COUNT(DISTINCT o.id) as total_orders, sum(oi.quantity * oi.price_at_purchase) as total_spent FROM orders o 
 JOIN order_items oi on o.id = oi.order_id
 WHERE o.status = 'completed' AND o.order_date >= '2026-01-01' AND o.order_date < '2026-02-01'
 GROUP BY o.user_id
